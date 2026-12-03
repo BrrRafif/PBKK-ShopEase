@@ -1,0 +1,63 @@
+/* ==========================================================
+   ShopEase – Tema warna (SATU-SATUNYA tempat kode warna)
+
+   Untuk mengganti tema, cukup ubah nilai di file ini.
+   shopease.css hanya memakai var(--...) dan tidak berisi kode warna.
+
+   Aturan 60-30-10:
+   60% netral  : latar, kartu, teks (abu kebiruan, tenang, mudah dibaca)
+   30% primary : biru tua untuk identitas, navigasi, tombol umum
+                 (biru diasosiasikan dengan kepercayaan dan keamanan,
+                 penting karena pembayaran dilakukan lewat transfer)
+   10% CTA     : oranye hanya untuk tombol yang mendorong pembelian
+                 (efek isolasi/Von Restorff: satu warna yang berbeda
+                 lebih cepat ditemukan dan diingat)
+
+   Semua pasangan teks/latar memenuhi kontras minimal 4,5:1
+   (WCAG AA) sesuai NFR-010 pada PRD.
+   ========================================================== */
+
+:root {
+    /* ---------- Netral (60%) ---------- */
+    --color-bg: #F8FAFC;            /* latar halaman */
+    --color-surface: #FFFFFF;       /* kartu, navbar, tabel */
+    --color-surface-alt: #F1F5F9;   /* latar gambar produk, kepala tabel */
+    --color-border: #E2E8F0;        /* garis tepi */
+    --color-text: #0F172A;          /* teks utama dan judul */
+    --color-text-muted: #475569;    /* teks pendukung */
+    --color-text-inverse: #FFFFFF;  /* teks di atas warna gelap */
+
+    /* ---------- Primary (30%) ---------- */
+    --color-primary: #1E40AF;       /* logo, menu aktif, tombol umum, link */
+    --color-primary-hover: #1E3A8A;
+    --color-primary-soft: #EFF6FF;  /* latar ikon, menu aktif, eyebrow */
+    --color-primary-ring: rgba(30, 64, 175, .15); /* outline fokus input */
+
+    /* ---------- CTA (10%) ---------- */
+    --color-cta: #C2410C;           /* Mulai Belanja, Tambah ke Keranjang, Checkout, Buat Pesanan, Unggah Bukti */
+    --color-cta-hover: #9A3412;
+    --color-cta-text: #FFFFFF;
+
+    /* ---------- Area gelap (footer, sidebar admin) ---------- */
+    --color-dark: #0F172A;
+    --color-dark-hover: #1E293B;
+    --color-dark-text: #CBD5E1;
+    --color-dark-muted: #94A3B8;
+    --color-dark-line: rgba(255, 255, 255, .1);
+
+    /* ---------- Status (hanya untuk badge dan pemberitahuan) ---------- */
+    --color-success: #15803D;  --color-success-soft: #F0FDF4;  /* diproses, selesai, terverifikasi, stok tersedia */
+    --color-warning: #A16207;  --color-warning-soft: #FEFCE8;  /* menunggu pembayaran, stok menipis */
+    --color-danger: #B91C1C;   --color-danger-soft: #FEF2F2;   /* dibatalkan, ditolak, stok habis */
+    --color-info: #1D4ED8;     --color-info-soft: #EFF6FF;     /* menunggu verifikasi, dikirim */
+    --color-neutral: #475569;  --color-neutral-soft: #F1F5F9;  /* belum dibayar, nonaktif */
+
+    /* ---------- Bayangan ---------- */
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, .06), 0 4px 16px rgba(15, 23, 42, .06);
+    --shadow-backdrop: rgba(248, 250, 252, .92); /* navbar transparan */
+
+    /* ---------- Huruf dan sudut ---------- */
+    --font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --radius: 12px;
+    --radius-sm: 8px;
+}

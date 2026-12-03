@@ -1,0 +1,42 @@
+:root {
+    /* ---------- Netral (60%) ---------- */
+    --color-bg: #F8FAFC;            
+    --color-surface: #FFFFFF;       
+    --color-surface-alt: #F1F5F9;
+    --color-border: #E2E8F0;        
+    --color-text: #0F172A;          
+    --color-text-muted: #475569;    
+    --color-text-inverse: #FFFFFF;  
+
+    /* ---------- Primary (30%) ---------- */
+    --color-primary: #1E40AF;       
+    --color-primary-hover: #1E3A8A;
+    --color-primary-soft: #EFF6FF;  
+    --color-primary-ring: rgba(30, 64, 175, .15); 
+
+    /* ---------- CTA (10%) ---------- */
+    --color-cta: #C2410C;           
+    --color-cta-text: #FFFFFF;
+
+    /* ---------- Area gelap (footer) ---------- */
+    --color-dark: #0F172A;
+    --color-dark-hover: #1E293B;
+    --color-dark-text: #CBD5E1;
+    --color-dark-muted: #94A3B8;
+    --color-dark-line: rgba(255, 255, 255, .1);
+
+    --color-success: #15803D;  --color-success-soft: #F0FDF4;
+    --color-warning: #A16207;  --color-warning-soft: #FEFCE8;  
+    --color-danger: #B91C1C;   --color-danger-soft: #FEF2F2;  
+    --color-info: #1D4ED8;     --color-info-soft: #EFF6FF;     
+    --color-neutral: #475569;  --color-neutral-soft: #F1F5F9;  
+
+    /* ---------- Bayangan ---------- */
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, .06), 0 4px 16px rgba(15, 23, 42, .06);
+    --shadow-backdrop: rgba(248, 250, 252, .92); /* navbar transparan */
+
+    /* ---------- Huruf dan sudut ---------- */
+    --font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --radius: 12px;
+    --radius-sm: 8px;
+}

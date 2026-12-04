@@ -1,4 +1,4 @@
-# ShopEase – Pertemuan 10: Router, Controller, dan View
+# ShopEase
 ## Cara memasang
 1. Buat project baru:
    ```bash

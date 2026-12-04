@@ -33,17 +33,45 @@
             </form>
 
             <div class="d-flex align-items-center gap-2">
-                <a class="se-icon-btn position-relative <?= url_is('cart') ? 'active' : '' ?>" href="<?= url_to('cart') ?>" aria-label="Keranjang">
-                    <i class="bi bi-bag"></i>
-                    <?php if (cart_count() > 0): ?>
-                        <span class="se-cart-count"><?= cart_count() ?></span>
-                    <?php endif; ?>
-                </a>
-                <a class="se-icon-btn <?= url_is('orders*') ? 'active' : '' ?>" href="<?= url_to('orders') ?>" aria-label="Pesanan saya">
-                    <i class="bi bi-receipt"></i>
-                </a>
-                <a class="btn se-btn-outline btn-sm" href="<?= url_to('login') ?>">Masuk</a>
-                <a class="btn se-btn-primary btn-sm" href="<?= url_to('register') ?>">Daftar</a>
+                <?php if (session('role') === 'customer'): ?>
+                    <a class="se-icon-btn position-relative <?= url_is('cart') ? 'active' : '' ?>" href="<?= url_to('cart') ?>" aria-label="Keranjang">
+                        <i class="bi bi-bag"></i>
+                        <?php if (cart_count() > 0): ?>
+                            <span class="se-cart-count"><?= cart_count() ?></span>
+                        <?php endif; ?>
+                    </a>
+                    <a class="se-icon-btn <?= url_is('orders*') ? 'active' : '' ?>" href="<?= url_to('orders') ?>" aria-label="Pesanan saya">
+                        <i class="bi bi-receipt"></i>
+                    </a>
+                <?php endif; ?>
+
+                <?php if (session('isLoggedIn')): ?>
+                    <div class="dropdown">
+                        <button class="btn se-btn-outline btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-circle"></i> <?= esc(session('name')) ?>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><span class="dropdown-item-text small text-muted"><?= esc(session('email')) ?> · <?= esc(ucfirst(session('role'))) ?></span></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <?php if (session('role') === 'admin'): ?>
+                                <li><a class="dropdown-item" href="<?= url_to('admin.dashboard') ?>"><i class="bi bi-grid-1x2"></i> Dashboard Admin</a></li>
+                            <?php elseif (session('role') === 'operator'): ?>
+                                <li><a class="dropdown-item" href="<?= url_to('operator.dashboard') ?>"><i class="bi bi-box-seam"></i> Dashboard Operator</a></li>
+                            <?php else: ?>
+                                <li><a class="dropdown-item" href="<?= url_to('orders') ?>"><i class="bi bi-receipt"></i> Pesanan Saya</a></li>
+                            <?php endif; ?>
+                            <li>
+                                <form action="<?= url_to('logout') ?>" method="post" class="m-0">
+                                    <?= csrf_field() ?>
+                                    <button type="submit" class="dropdown-item"><i class="bi bi-box-arrow-right"></i> Logout</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                <?php else: ?>
+                    <a class="btn se-btn-outline btn-sm" href="<?= url_to('login') ?>">Masuk</a>
+                    <a class="btn se-btn-primary btn-sm" href="<?= url_to('register') ?>">Daftar</a>
+                <?php endif; ?>
             </div>
         </div>
     </div>

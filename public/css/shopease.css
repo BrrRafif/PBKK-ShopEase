@@ -191,6 +191,7 @@ code { color: var(--color-primary); }
 .se-notice { display: flex; gap: .6rem; align-items: flex-start; padding: .75rem 1rem; border-radius: var(--radius-sm); background: var(--color-info-soft); color: var(--color-info); font-size: .9rem; margin-bottom: 1rem; }
 .se-notice i { margin-top: .1rem; }
 .se-notice-warning { background: var(--color-warning-soft); color: var(--color-warning); }
+.se-notice-success { background: var(--color-success-soft); color: var(--color-success); }
 .se-notice-danger { background: var(--color-danger-soft); color: var(--color-danger); margin-bottom: 0; }
 
 /* ---------- About & Contact ---------- */

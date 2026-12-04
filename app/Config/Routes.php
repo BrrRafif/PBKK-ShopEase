@@ -21,19 +21,25 @@ $routes->get('catalog', 'ProductController::catalog', ['as' => 'catalog']);
 $routes->get('catalog/(:segment)', 'ProductController::catalog/$1', ['as' => 'catalog.category']);
 $routes->get('product/(:segment)', 'ProductController::detail/$1', ['as' => 'product.detail']);
 
-// Authentication (HOL Authentication). Route POST register, login,
-// dan logout ditambahkan pada pertemuan Authentication.
-$routes->get('register', 'AuthController::register', ['as' => 'register']);
-$routes->get('login', 'AuthController::login', ['as' => 'login']);
+// Authentication (HOL Authentication, Tahap 5)
+// GET menampilkan halaman, POST mengirim data formulir.
+// Filter guest: user yang sudah login tidak bisa membuka login/register lagi.
+$routes->get('register', 'AuthController::register', ['as' => 'register', 'filter' => 'guest']);
+$routes->post('register', 'AuthController::store', ['filter' => 'guest']);
+$routes->get('login', 'AuthController::login', ['as' => 'login', 'filter' => 'guest']);
+$routes->post('login', 'AuthController::authenticate', ['filter' => 'guest']);
+$routes->post('logout', 'AuthController::logout', ['as' => 'logout', 'filter' => 'auth']);
 
-// Area customer (nanti diberi filter auth:customer)
-$routes->get('cart', 'CartController::index', ['as' => 'cart']);
-$routes->get('checkout', 'CheckoutController::index', ['as' => 'checkout']);
-$routes->get('orders', 'OrderController::index', ['as' => 'orders']);
-$routes->get('orders/(:segment)', 'OrderController::detail/$1', ['as' => 'orders.detail']);
+// Area customer: wajib login sebagai customer
+$routes->group('', ['filter' => 'auth:customer'], static function ($routes) {
+    $routes->get('cart', 'CartController::index', ['as' => 'cart']);
+    $routes->get('checkout', 'CheckoutController::index', ['as' => 'checkout']);
+    $routes->get('orders', 'OrderController::index', ['as' => 'orders']);
+    $routes->get('orders/(:segment)', 'OrderController::detail/$1', ['as' => 'orders.detail']);
+});
 
-// Panel admin (nanti diberi filter auth:admin)
-$routes->group('admin', ['namespace' => 'App\Controllers\Admin'], static function ($routes) {
+// Panel admin: wajib login sebagai admin
+$routes->group('admin', ['namespace' => 'App\Controllers\Admin', 'filter' => 'auth:admin'], static function ($routes) {
     $routes->get('/', 'DashboardController::index', ['as' => 'admin.dashboard']);
 
     // CRUD kategori (HOL Praktikum 4). Route POST store/update/delete ditambahkan pada pertemuan CRUD.
@@ -54,8 +60,8 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], static functio
     $routes->get('reports', 'ReportController::index', ['as' => 'admin.reports']);
 });
 
-// Panel operator (HOL Authentication; nanti diberi filter auth:operator)
-$routes->group('operator', ['namespace' => 'App\Controllers\Operator'], static function ($routes) {
+// Panel operator: wajib login sebagai operator
+$routes->group('operator', ['namespace' => 'App\Controllers\Operator', 'filter' => 'auth:operator'], static function ($routes) {
     $routes->get('/', 'DashboardController::index', ['as' => 'operator.dashboard']);
     $routes->get('orders/(:segment)', 'OrderController::detail/$1', ['as' => 'operator.orders.detail']);
 });

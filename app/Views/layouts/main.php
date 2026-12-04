@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- theme.css berisi semua warna; shopease.css berisi gaya komponen -->
     <link href="<?= base_url('css/theme.css') ?>" rel="stylesheet">
     <link href="<?= base_url('css/shopease.css') ?>" rel="stylesheet">
 </head>
@@ -18,6 +19,11 @@
 <?= $this->include('layouts/partials/navbar') ?>
 
 <main class="se-main">
+    <?php if (session()->getFlashdata('success') || session()->getFlashdata('error')): ?>
+        <div class="container pt-3">
+            <?= $this->include('layouts/partials/flash') ?>
+        </div>
+    <?php endif; ?>
     <?= $this->renderSection('content') ?>
 </main>
 

@@ -3,7 +3,6 @@
 namespace App\Controllers;
 
 use App\Models\OrderModel;
-use App\Models\UserModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 
 class OrderController extends BaseController
@@ -12,15 +11,19 @@ class OrderController extends BaseController
     {
         return view('frontend/orders', [
             'title'  => 'Pesanan Saya',
-            'orders' => (new OrderModel())->forUser(UserModel::DEMO_CUSTOMER_ID),
+            'orders' => (new OrderModel())->forUser((int) session('user_id')),
         ]);
     }
 
+    /**
+     * /orders/{nomor-pesanan}
+     * Customer hanya boleh membuka pesanan miliknya (BR-006).
+     */
     public function detail(string $orderNumber)
     {
         $order = (new OrderModel())->findByNumber($orderNumber);
 
-        if ($order === null || $order['id_user'] !== UserModel::DEMO_CUSTOMER_ID) {
+        if ($order === null || $order['id_user'] !== (int) session('user_id')) {
             throw PageNotFoundException::forPageNotFound('Pesanan tidak ditemukan.');
         }
 

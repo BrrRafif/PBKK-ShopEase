@@ -1,7 +1,6 @@
 <?php
 
 use App\Models\CartItemModel;
-use App\Models\UserModel;
 
 if (! function_exists('rupiah')) {
     function rupiah(int|float $amount): string
@@ -64,8 +63,11 @@ if (! function_exists('status_badge')) {
 if (! function_exists('cart_count')) {
     function cart_count(): int
     {
-        return (new CartItemModel())->countFor(UserModel::DEMO_CUSTOMER_ID);
+        if (session('role') != 'customer') return 0;
+
+        return (new CartItemModel())->countFor((int)session('user_id'));
     }
+}
 
 if (! function_exists('product_image_url')) {
     function product_image_url(?string $image): ?string
@@ -80,5 +82,4 @@ if (! function_exists('product_image_url')) {
 
         return base_url('uploads/products/' . $image);
     }
-}
 }

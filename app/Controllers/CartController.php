@@ -3,13 +3,12 @@
 namespace App\Controllers;
 
 use App\Models\CartItemModel;
-use App\Models\UserModel;
 
 class CartController extends BaseController
 {
     public function index()
     {
-        $items = (new CartItemModel())->itemsFor(UserModel::DEMO_CUSTOMER_ID);
+        $items = (new CartItemModel())->itemsFor((int) session('user_id'));
 
         return view('frontend/cart', [
             'title' => 'Keranjang',

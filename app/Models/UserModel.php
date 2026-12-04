@@ -2,36 +2,39 @@
 
 namespace App\Models;
 
-class UserModel
-{
-    public const DEMO_CUSTOMER_ID = 3;
+use CodeIgniter\Model;
 
-    protected array $users = [
-        ['id_user' => 1, 'name' => 'Admin ShopEase', 'email' => 'admin@shopease.test', 'role' => 'admin', 'phone' => '081200000001', 'address' => 'Kantor ShopEase, Surabaya', 'created_at' => '2026-08-01 08:00:00', 'updated_at' => '2026-08-01 08:00:00'],
-        ['id_user' => 2, 'name' => 'Operator Gudang', 'email' => 'operator@shopease.test', 'role' => 'operator', 'phone' => '081200000002', 'address' => 'Gudang ShopEase, Surabaya', 'created_at' => '2026-08-01 08:00:00', 'updated_at' => '2026-08-01 08:00:00'],
-        ['id_user' => 3, 'name' => 'Rina Lestari', 'email' => 'rina@shopease.test', 'role' => 'customer', 'phone' => '081311112222', 'address' => 'Jl. Melati No. 12, Surakarta', 'created_at' => '2026-09-14 10:21:00', 'updated_at' => '2026-09-14 10:21:00'],
-        ['id_user' => 4, 'name' => 'Bima Pratama', 'email' => 'bima@shopease.test', 'role' => 'customer', 'phone' => '085733334444', 'address' => 'Jl. Kenanga No. 4, Yogyakarta', 'created_at' => '2026-10-03 19:02:00', 'updated_at' => '2026-10-03 19:02:00'],
-        ['id_user' => 5, 'name' => 'Sari Wulandari', 'email' => 'sari@shopease.test', 'role' => 'customer', 'phone' => '087855556666', 'address' => 'Jl. Anggrek No. 9, Semarang', 'created_at' => '2026-11-19 07:45:00', 'updated_at' => '2026-11-19 07:45:00'],
+/**
+ * Model tabel `users` (HOL Authentication, Tahap 3).
+ * Mengatur penyimpanan data registrasi, pencarian user berdasarkan
+ * email, dan timestamp created_at/updated_at otomatis.
+ */
+class UserModel extends Model
+{
+    protected $table            = 'users';
+    protected $primaryKey       = 'id_user';
+    protected $useAutoIncrement = true;
+    protected $returnType       = 'array';
+
+    protected $allowedFields = [
+        'name',
+        'email',
+        'password',
+        'role',
+        'phone',
+        'address',
     ];
 
-    public function findAll(): array
-    {
-        return $this->users;
-    }
+    protected $useTimestamps = true;
+    protected $dateFormat    = 'datetime';
+    protected $createdField  = 'created_at';
+    protected $updatedField  = 'updated_at';
 
-    public function find(int $id): ?array
-    {
-        foreach ($this->users as $user) {
-            if ($user['id_user'] === $id) {
-                return $user;
-            }
-        }
-
-        return null;
-    }
-
+    /**
+     * Semua akun dengan role customer (dipakai dashboard dan daftar pelanggan admin).
+     */
     public function customers(): array
     {
-        return array_values(array_filter($this->users, static fn ($u) => $u['role'] === 'customer'));
+        return $this->where('role', 'customer')->orderBy('created_at', 'ASC')->findAll();
     }
 }
